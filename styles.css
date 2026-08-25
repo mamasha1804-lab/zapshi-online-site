@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: #eef3f8;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #eef3f8;
+  font-family: Arial, sans-serif;
+}
+
+.mockup-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(180deg, #f5f8fb 0%, #e9f0f7 100%);
+}
+
+.mockup-canvas {
+  position: relative;
+  width: min(1536px, 100vw);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(20, 51, 93, 0.16);
+}
+
+.mockup-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.hotspot:hover {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 7px 20px rgba(14, 75, 190, 0.18);
+}
+
+.hotspot:active { transform: scale(0.985); }
+.hotspot:focus-visible { outline: 4px solid #ffbd2e; outline-offset: 3px; }
+
+.header-vk { left: 86.15%; top: 2.44%; width: 10.55%; height: 4.4%; }
+.enroll { left: 12.63%; top: 37.6%; width: 18.62%; height: 5.37%; }
+.hero-vk { left: 34.05%; top: 37.6%; width: 12.58%; height: 5.37%; }
+.route-one { left: 62.95%; top: 81.45%; width: 24.94%; height: 4.25%; }
+.route-two { left: 62.95%; top: 86.35%; width: 24.94%; height: 4.25%; }
+.route-four { left: 62.95%; top: 91.23%; width: 24.94%; height: 4.25%; }
+.assistant { left: 88.54%; top: 91.28%; width: 10.7%; height: 6.55%; border-radius: 22px; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (min-width: 1537px) {
+  .mockup-page { padding: 20px 0; }
+  .mockup-canvas { border-radius: 15px; }
+}
+
+@media (max-width: 700px) {
+  .mockup-canvas { width: 100vw; min-width: 0; box-shadow: none; }
+  .hotspot:focus-visible { outline-width: 2px; outline-offset: 1px; }
+}
